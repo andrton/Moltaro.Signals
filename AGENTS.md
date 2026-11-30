@@ -27,6 +27,7 @@ This repository is public. Nothing specific to a private product goes into it.
 | `src` | The solution, every project and the build settings. Run `dotnet` from here |
 | `docs/concept.md` | Where the library comes from, its semantics, protocol principles, decisions and quality bar |
 | `docs/explanations` | Explanations of the architecture and of how the library works, each as Markdown and as HTML |
+| `docs/images` | Pictures that `README.md` and the explanations show |
 | `docs/work` | Working documents: the epics in progress, the development process, branches and releases, exceptions to the rules, open questions |
 
 The projects:

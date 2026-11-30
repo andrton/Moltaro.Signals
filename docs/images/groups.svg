@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 352" width="840" height="352" role="img" aria-labelledby="groups-title groups-desc">
+  <title id="groups-title">One member of a group, or every waiter</title>
+  <desc id="groups-desc">Left, a pool of workers: three lanes subscribe to the key jobs in the group workers. One set of jobs wakes one lane; the other two keep waiting. Right, long polls: three polls subscribe to the key inbox.7, each in a group of its own. Every group gets its own signal, so one set of inbox.7 wakes all three polls.</desc>
+  <style>
+    .bg { fill: #ffffff; stroke: #d1d9e0; stroke-width: 1.5; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; font-size: 15px; fill: #1f2328; }
+    .h { font-size: 18px; font-weight: 600; }
+    .b { font-weight: 600; }
+    .s { font-size: 14px; }
+    .m { font-size: 14px; fill: #59636e; }
+    .k { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; }
+    .c { text-anchor: middle; }
+    .e { text-anchor: end; }
+    .frame { fill: #f6f8fa; stroke: #d1d9e0; stroke-width: 1.5; }
+    .wait { fill: #ffffff; stroke: #818b98; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .busy { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.5; }
+    .bt { fill: #116329; }
+    .setbox { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.5; }
+    .sigl { stroke: #bf8700; stroke-width: 2; fill: none; }
+    .sigf { fill: #bf8700; }
+    .dot { opacity: 0; animation: 3.6s ease-in-out infinite; }
+    .d1 { animation-name: d1; }
+    .d2 { animation-name: d2; }
+    .d3 { animation-name: d3; }
+    .d4 { animation-name: d4; }
+    @keyframes d1 { 0%, 15% { opacity: 0; transform: translate(216px, 131px); } 22% { opacity: 1; transform: translate(216px, 131px); } 65% { opacity: 1; transform: translate(96px, 184px); } 80%, 100% { opacity: 0; transform: translate(96px, 184px); } }
+    @keyframes d2 { 0%, 15% { opacity: 0; transform: translate(624px, 131px); } 22% { opacity: 1; transform: translate(624px, 131px); } 65% { opacity: 1; transform: translate(492px, 184px); } 80%, 100% { opacity: 0; transform: translate(492px, 184px); } }
+    @keyframes d3 { 0%, 15% { opacity: 0; transform: translate(624px, 131px); } 22% { opacity: 1; transform: translate(624px, 131px); } 65% { opacity: 1; transform: translate(624px, 184px); } 80%, 100% { opacity: 0; transform: translate(624px, 184px); } }
+    @keyframes d4 { 0%, 15% { opacity: 0; transform: translate(624px, 131px); } 22% { opacity: 1; transform: translate(624px, 131px); } 65% { opacity: 1; transform: translate(756px, 184px); } 80%, 100% { opacity: 0; transform: translate(756px, 184px); } }
+    @media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      text { fill: #f0f6fc; }
+      .m { fill: #9198a1; }
+      .frame { fill: #151b23; stroke: #3d444d; }
+      .wait { fill: #0d1117; stroke: #9198a1; }
+      .busy { fill: #12301c; stroke: #3fb950; }
+      .bt { fill: #7ee787; }
+      .setbox { fill: #121d2f; stroke: #4493f8; }
+      .sigl { stroke: #d29922; }
+      .sigf { fill: #d29922; }
+    }
+  </style>
+  <defs>
+    <marker id="groups-sig" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path class="sigf" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <rect class="bg" x="0.75" y="0.75" width="838.5" height="350.5" rx="12"/>
+  <text class="h" x="24" y="40">One member of a group, or every waiter</text>
+  <text class="m e" x="816" y="40">one set of a key</text>
+
+  <text class="b" x="24" y="80">A pool of workers: one group</text>
+  <rect class="setbox" x="136" y="96" width="160" height="34" rx="6"/>
+  <text class="k c" x="216" y="118">SetAsync("jobs")</text>
+  <rect class="frame" x="24" y="172" width="384" height="112" rx="10"/>
+  <line class="sigl" x1="216" y1="131" x2="97" y2="182" marker-end="url(#groups-sig)"/>
+  <rect class="busy" x="40" y="184" width="112" height="54" rx="8"/>
+  <text class="b bt c" x="96" y="207">lane 1</text>
+  <text class="s bt c" x="96" y="227">wakes</text>
+  <rect class="wait" x="160" y="184" width="112" height="54" rx="8"/>
+  <text class="b c" x="216" y="207">lane 2</text>
+  <text class="m c" x="216" y="227">keeps waiting</text>
+  <rect class="wait" x="280" y="184" width="112" height="54" rx="8"/>
+  <text class="b c" x="336" y="207">lane 3</text>
+  <text class="m c" x="336" y="227">keeps waiting</text>
+  <text class="m c" x="216" y="268">group <tspan class="k">workers</tspan></text>
+  <text class="m" x="24" y="314">One set wakes one lane;</text>
+  <text class="m" x="24" y="334">the other lanes keep waiting.</text>
+
+  <text class="b" x="432" y="80">Long polls: a group of its own each</text>
+  <rect class="setbox" x="536" y="96" width="176" height="34" rx="6"/>
+  <text class="k c" x="624" y="118">SetAsync("inbox.7")</text>
+  <rect class="frame" x="432" y="172" width="120" height="112" rx="10"/>
+  <rect class="frame" x="564" y="172" width="120" height="112" rx="10"/>
+  <rect class="frame" x="696" y="172" width="120" height="112" rx="10"/>
+  <line class="sigl" x1="624" y1="131" x2="493" y2="182" marker-end="url(#groups-sig)"/>
+  <line class="sigl" x1="624" y1="131" x2="624" y2="182" marker-end="url(#groups-sig)"/>
+  <line class="sigl" x1="624" y1="131" x2="755" y2="182" marker-end="url(#groups-sig)"/>
+  <rect class="busy" x="442" y="184" width="100" height="54" rx="8"/>
+  <text class="b bt c" x="492" y="207">poll 1</text>
+  <text class="s bt c" x="492" y="227">wakes</text>
+  <rect class="busy" x="574" y="184" width="100" height="54" rx="8"/>
+  <text class="b bt c" x="624" y="207">poll 2</text>
+  <text class="s bt c" x="624" y="227">wakes</text>
+  <rect class="busy" x="706" y="184" width="100" height="54" rx="8"/>
+  <text class="b bt c" x="756" y="207">poll 3</text>
+  <text class="s bt c" x="756" y="227">wakes</text>
+  <text class="m c" x="492" y="268">group <tspan class="k">a41f…</tspan></text>
+  <text class="m c" x="624" y="268">group <tspan class="k">9c07…</tspan></text>
+  <text class="m c" x="756" y="268">group <tspan class="k">e5d2…</tspan></text>
+  <text class="m" x="432" y="314">Every group gets its own signal, so one set</text>
+  <text class="m" x="432" y="334">wakes every poll, each the only member of its group.</text>
+
+  <circle class="dot sigf d1" r="7"/>
+  <circle class="dot sigf d2" r="7"/>
+  <circle class="dot sigf d3" r="7"/>
+  <circle class="dot sigf d4" r="7"/>
+</svg>

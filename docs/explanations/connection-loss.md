@@ -41,6 +41,22 @@ reconnect, `Signaled` for a signal, and `DeadlineReached` at the member's own de
 `SetAsync` returns `Applied` with `Groups`, or `Unavailable` when the host did not confirm
 the set.
 
+## At a glance
+
+![A busy member that is lost hands its signal on. A in worker 1 and B in worker 2 are members of the group workers on the key jobs. A set wakes A, and worker 1 dies during A's pass. The host ends its connection at once when it closes, or after 3 seconds of silence; A was busy, so the host hands its signal on to B, which waits, and B does the pass.](../images/hand-on.svg)
+
+A busy member that is lost hands its signal on. The host ends a connection at once when it
+is closed and after `DeadPeerTimeout` when it is silent; a busy member of that connection
+hands its signal on to its group on its key: a waiting member receives it, otherwise it
+becomes pending.
+
+![The host restarts: Unavailable, then Joined. The host restarts and loses its memory; the client is Disconnected and retries. Meanwhile order 17 is stored, and the publisher's SetAsync answers Unavailable at once. The host listens again, empty, and the client connects. Once the host has opened the waiting member again, its wait returns Joined, and its full pass finds order 17.](../images/reconnect.svg)
+
+A client without a connection answers a set with `Unavailable` at once. After the
+reconnect, the first wait of every member returns `Joined` once the host has opened it
+again, so its full pass finds the work whose set was not delivered. The steps below go
+through both cases in detail.
+
 ## Step by step
 
 The steps follow one host and three processes with a client each. The API stores orders

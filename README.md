@@ -26,7 +26,10 @@ or taken, not as a message:
 
 - twenty sets while a signal is pending are one set;
 - one set wakes exactly one waiting member of a group on a key, and every group gets its
-  own;
+  own: a pool of workers shares one group, and a waiter in a group of its own wakes on
+  every set;
+- a set from any process wakes the waiting members in every process, the host's and its
+  clients';
 - a set that arrives while a member is working is waiting for it when it comes back;
 - a member that dies mid-work hands the signal on;
 - after a reconnect every member does one full pass, so the host can restart freely;
@@ -37,6 +40,85 @@ It is not a message broker, a queue, a lock or a pub/sub bus with payloads. Sign
 no data, have no history and are not persisted. See the
 [concept](https://github.com/andrton/Moltaro.Signals/blob/main/docs/concept.md#9-non-goals-and-possible-later-work)
 for the full list of non-goals.
+
+## How delivery works
+
+Each picture shows one rule; the
+[explanations](https://github.com/andrton/Moltaro.Signals/blob/main/docs/explanations/signal-delivery.md)
+go through them step by step.
+
+### One member of a group, or every waiter
+
+A group says who competes for a key. The members of one group on a key share each signal:
+a set wakes one of those that wait. Every group on the key gets a signal of its own.
+
+![One member of a group, or every waiter. Left, a pool of workers: three lanes subscribe to the key jobs in the group workers; one set of jobs wakes one lane, and the other two keep waiting. Right, long polls: three polls subscribe to the key inbox.7, each in a group of its own; every group gets its own signal, so one set of inbox.7 wakes all three polls.](https://raw.githubusercontent.com/andrton/Moltaro.Signals/main/docs/images/groups.svg)
+
+So a pool of workers subscribes in one group: one set wakes one lane, and the lanes do not
+race for the same rows. A waiter that has to wake on every set subscribes in a group of its
+own. For example, a web application that holds long polls on several nodes gives each poll
+a fresh group name; one set of the key then wakes every poll that waits on it, on every
+node.
+
+```csharp
+// A lane of a worker pool: one group for all lanes, so one set wakes one lane.
+using ISignalSubscription lane = signals.Subscribe("jobs", "workers");
+
+// A long poll: a group of its own, so one set wakes every poll that waits on the key.
+using ISignalSubscription poll = signals.Subscribe("inbox.7", Guid.NewGuid().ToString("N"));
+```
+
+The first wait of each poll returns `Joined` once the host has opened it, so the poll looks
+in storage once before it waits for a signal. Every open subscription of a client counts
+against the host's `MaxSubscriptionsPerConnection`, 1000 by default, which bounds the polls
+one client holds at a time; the wait of a subscription beyond it reports
+`InvalidOperationException`.
+
+### Any process sets, any process waits
+
+![Any process sets, any process waits. One worker process runs the host, SignalHost, which keeps every signal in its memory; two web nodes each have a SignalClient with one TCP connection to it. One: web node 1 stores a job and sets jobs; its client sends SET 1 jobs, and the host wakes a lane of the worker in the group workers. Two: the worker stores a reply and sets inbox.7 in its own process, with no socket; the host sends SIG 1 on each connection, and the poll on every web node wakes, each poll in a group of its own.](https://raw.githubusercontent.com/andrton/Moltaro.Signals/main/docs/images/processes.svg)
+
+The usual layout: the host runs in the one process that owns the background work, the
+worker, and every web node that scales out is a client of it. Signals go both ways. A web
+node stores a job and sets `jobs`; its client sends the set to the host, which wakes a lane
+of the worker. The worker stores a reply and sets `inbox.7` on its host directly, with no
+socket; the host sends the signal over each client connection, and every poll wakes. A set
+from a web node reaches the polls on that same node in the same way.
+
+### Pending, busy, handed on
+
+![A set while the member is busy waits for it. One member of the group workers on the key jobs waits; a set wakes it, and it is busy with one pass. Twenty sets come during the pass: the first leaves one signal pending, the other nineteen find it pending and do nothing. The next wait takes the pending signal and returns at once; one more pass reads all twenty changes from storage.](https://raw.githubusercontent.com/andrton/Moltaro.Signals/main/docs/images/coalescing.svg)
+
+A signal is pending or taken; it never piles up. A member is busy from the signal it
+receives until its next wait. A set during its pass leaves a signal pending, more sets
+change nothing, and the next wait returns at once: one more pass covers them all.
+
+![A busy member that is lost hands its signal on. A in worker 1 and B in worker 2 are members of the group workers on the key jobs. A set wakes A, and worker 1 dies during A's pass. The host ends its connection at once when it closes, or after 3 seconds of silence; A was busy, so the host hands its signal on to B, which waits, and B does the pass.](https://raw.githubusercontent.com/andrton/Moltaro.Signals/main/docs/images/hand-on.svg)
+
+A busy member that disposes its subscription, or whose connection is lost, hands its signal
+on to its group on its key: a waiting member receives it, otherwise it becomes pending. The
+host ends a closed connection at once and a silent one after `DeadPeerTimeout`, 3 seconds
+by default.
+
+### When the connection drops
+
+![The host restarts: Unavailable, then Joined. The host restarts and loses its memory; the client is Disconnected and retries. Meanwhile order 17 is stored, and the publisher's SetAsync answers Unavailable at once. The host listens again, empty, and the client connects. Once the host has opened the waiting member again, its wait returns Joined, and its full pass finds order 17.](https://raw.githubusercontent.com/andrton/Moltaro.Signals/main/docs/images/reconnect.svg)
+
+A client that has no connection answers a set with `Unavailable` at once: it never waits
+for a connection and never sends the set later. The host keeps its signals only in memory
+and may restart at any time. After every reconnect, the first wait of each member returns
+`Joined` once the host has opened it again, and the member does one full pass, which finds
+the work whose set was `Unavailable`.
+
+### Two rules of use
+
+![Set after the commit, and read the facts from storage. One: a publisher writes order 17 to storage and commits. Two: only then it sets the key. Three: the host gives a member a signal, which carries no data. Four: the member reads the facts from storage and claims order 17 there.](https://raw.githubusercontent.com/andrton/Moltaro.Signals/main/docs/images/rules-of-use.svg)
+
+- **Set after the writing transaction has committed**, never inside it. A set inside it can
+  wake a member that looks before the commit, finds nothing and waits again.
+- **The woken side reads its own storage.** A signal carries no data and does not say how
+  many changes came. Whatever its wait returns, the member does one full pass and claims
+  the work in storage.
 
 ## Use
 

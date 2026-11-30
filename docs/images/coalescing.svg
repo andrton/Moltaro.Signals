@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 296" width="840" height="296" role="img" aria-labelledby="coalescing-title coalescing-desc">
+  <title id="coalescing-title">A set while the member is busy waits for it</title>
+  <desc id="coalescing-desc">One member of the group workers on the key jobs. It waits; a set wakes it, and it is busy with one pass. Twenty sets come during the pass: the first leaves one signal pending, the other nineteen find it pending and do nothing. The member's next wait takes the pending signal and returns at once; one more pass reads all twenty changes from storage, and then the member waits again.</desc>
+  <style>
+    .bg { fill: #ffffff; stroke: #d1d9e0; stroke-width: 1.5; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; font-size: 15px; fill: #1f2328; }
+    .h { font-size: 18px; font-weight: 600; }
+    .b { font-weight: 600; }
+    .m { font-size: 14px; fill: #59636e; }
+    .k { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; }
+    .c { text-anchor: middle; }
+    .e { text-anchor: end; }
+    .wait { fill: #ffffff; stroke: #818b98; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .busy { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.5; }
+    .bt { fill: #116329; }
+    .setl { stroke: #0969da; stroke-width: 2; fill: none; }
+    .tick { stroke: #0969da; stroke-width: 1.5; }
+    .setf { fill: #0969da; }
+    .sigl { stroke: #bf8700; stroke-width: 3; fill: none; }
+    .sigf { fill: #bf8700; }
+    .sigt { fill: #9a6700; font-weight: 600; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      text { fill: #f0f6fc; }
+      .m { fill: #9198a1; }
+      .wait { fill: #0d1117; stroke: #9198a1; }
+      .busy { fill: #12301c; stroke: #3fb950; }
+      .bt { fill: #7ee787; }
+      .setl { stroke: #4493f8; }
+      .tick { stroke: #4493f8; }
+      .setf { fill: #4493f8; }
+      .sigl { stroke: #d29922; }
+      .sigf { fill: #d29922; }
+      .sigt { fill: #e3b341; }
+    }
+  </style>
+  <defs>
+    <marker id="coalescing-set" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path class="setf" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="coalescing-sig" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path class="sigf" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <rect class="bg" x="0.75" y="0.75" width="838.5" height="294.5" rx="12"/>
+  <text class="h" x="24" y="40">A set while the member is busy waits for it</text>
+  <text class="m e" x="816" y="40">key <tspan class="k">jobs</tspan>, group <tspan class="k">workers</tspan>, one member</text>
+
+  <text class="m c" x="184" y="76">a set</text>
+  <circle class="setf" cx="184" cy="88" r="5"/>
+  <line class="setl" x1="184" y1="93" x2="184" y2="125" marker-end="url(#coalescing-set)"/>
+
+  <text class="m c" x="336" y="76">20 sets during the pass</text>
+  <g class="tick">
+    <line x1="222" y1="92" x2="222" y2="126"/><line x1="234" y1="92" x2="234" y2="126"/>
+    <line x1="246" y1="92" x2="246" y2="126"/><line x1="258" y1="92" x2="258" y2="126"/>
+    <line x1="270" y1="92" x2="270" y2="126"/><line x1="282" y1="92" x2="282" y2="126"/>
+    <line x1="294" y1="92" x2="294" y2="126"/><line x1="306" y1="92" x2="306" y2="126"/>
+    <line x1="318" y1="92" x2="318" y2="126"/><line x1="330" y1="92" x2="330" y2="126"/>
+    <line x1="342" y1="92" x2="342" y2="126"/><line x1="354" y1="92" x2="354" y2="126"/>
+    <line x1="366" y1="92" x2="366" y2="126"/><line x1="378" y1="92" x2="378" y2="126"/>
+    <line x1="390" y1="92" x2="390" y2="126"/><line x1="402" y1="92" x2="402" y2="126"/>
+    <line x1="414" y1="92" x2="414" y2="126"/><line x1="426" y1="92" x2="426" y2="126"/>
+    <line x1="438" y1="92" x2="438" y2="126"/><line x1="450" y1="92" x2="450" y2="126"/>
+  </g>
+  <g class="setf">
+    <circle cx="222" cy="90" r="3.5"/><circle cx="234" cy="90" r="3.5"/><circle cx="246" cy="90" r="3.5"/>
+    <circle cx="258" cy="90" r="3.5"/><circle cx="270" cy="90" r="3.5"/><circle cx="282" cy="90" r="3.5"/>
+    <circle cx="294" cy="90" r="3.5"/><circle cx="306" cy="90" r="3.5"/><circle cx="318" cy="90" r="3.5"/>
+    <circle cx="330" cy="90" r="3.5"/><circle cx="342" cy="90" r="3.5"/><circle cx="354" cy="90" r="3.5"/>
+    <circle cx="366" cy="90" r="3.5"/><circle cx="378" cy="90" r="3.5"/><circle cx="390" cy="90" r="3.5"/>
+    <circle cx="402" cy="90" r="3.5"/><circle cx="414" cy="90" r="3.5"/><circle cx="426" cy="90" r="3.5"/>
+    <circle cx="438" cy="90" r="3.5"/><circle cx="450" cy="90" r="3.5"/>
+  </g>
+
+  <rect class="wait" x="24" y="128" width="152" height="44" rx="8"/>
+  <text class="m c" x="100" y="155">waits</text>
+  <rect class="busy" x="188" y="128" width="280" height="44" rx="8"/>
+  <text class="b bt c" x="328" y="155">busy: one pass</text>
+  <rect class="busy" x="480" y="128" width="196" height="44" rx="8"/>
+  <text class="b bt c" x="578" y="155">one more pass</text>
+  <rect class="wait" x="688" y="128" width="128" height="44" rx="8"/>
+  <text class="m c" x="752" y="155">waits</text>
+
+  <circle class="sigf" cx="222" cy="194" r="6"/>
+  <line class="sigl" x1="222" y1="194" x2="466" y2="194"/>
+  <path class="sigl" d="M466 194 L480 180" marker-end="url(#coalescing-sig)"/>
+  <text class="sigt c" x="344" y="216">one signal pending</text>
+  <text class="m c" x="578" y="216">the next wait returns at once</text>
+
+  <text class="m" x="24" y="256">The first set during the pass leaves one signal pending; the other 19 find it pending and do nothing.</text>
+  <text class="m" x="24" y="278">The next wait takes it at once, and one more pass reads all twenty changes from storage.</text>
+</svg>
