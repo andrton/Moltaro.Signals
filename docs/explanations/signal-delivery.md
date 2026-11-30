@@ -20,10 +20,15 @@ a client in a .NET generic host.
 A signal carries no data. The member that takes it reads the facts from its own storage,
 so one pass is enough, however many sets came.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../images/coalescing-dark.svg">
+  <img alt="A set while the member is busy waits for it. One member of the group workers on the key jobs waits; a set wakes it, and it is busy with one pass. Twenty sets come during the pass: the first leaves one signal pending, the other nineteen find it pending and do nothing. The next wait takes the pending signal and returns at once; one more pass reads all twenty changes from storage." src="../images/coalescing-light.svg">
+</picture>
+
 ## The parts
 
 - **Key.** The name of what changed, for example `orders`. A publisher sets the key with
-  `SetAsync` after the change is stored.
+  `SetAsync` after the transaction that stored the change has committed.
 - **Group.** Who competes for a key. Every group on a key gets its own signal; the members
   of one group share it.
 - **Member.** One subscription, made with `Subscribe(key, group)`. A worker with two lanes
@@ -38,6 +43,30 @@ A member runs one loop: it calls `WaitAsync`, does one pass over its storage, an
 received a signal, and `DeadlineReached` when the member's own deadline came first.
 Whatever the result, the member does one full pass. After `Joined` or `Signaled` it is
 *busy* until its next `WaitAsync`.
+
+## One member of a group, or every waiter
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../images/groups-dark.svg">
+  <img alt="One member of a group, or every waiter. Left, a pool of workers: three lanes subscribe to the key jobs in the group workers; one set of jobs wakes one lane, and the other two keep waiting. Right, long polls: three polls subscribe to the key inbox.7, each in a group of its own; every group gets its own signal, so one set of inbox.7 wakes all three polls." src="../images/groups-light.svg">
+</picture>
+
+The group name alone decides which members compete. It does not matter in which process a
+member waits: the host keeps every group, and a set reaches the members of all processes.
+
+- **Competing.** The lanes of a worker pool subscribe in one group, for example `workers`,
+  in one process or in several. A set wakes one waiting lane, so the lanes do not run to
+  storage together for the same rows.
+- **Every waiter.** A waiter that has to wake on every set subscribes in a group of its
+  own, for example with `Guid.NewGuid().ToString("N")` as the group name. Each such group
+  gets its own signal, so one set wakes every one of these waiters, and `Groups` counts
+  each of them. A web application that holds long polls on several nodes subscribes each
+  poll this way, on a key that names what the poll waits for: one set of that key wakes
+  every poll, on every node. The first wait of a poll returns `Joined`, so the poll looks
+  in storage once before it waits. When the poll ends, it disposes its subscription; as the
+  only member of its group it leaves nothing on the host.
+- **Both on one key.** The two styles mix: a set of `orders` wakes one waiting lane of
+  `workers` and every waiting poll in a group of its own.
 
 ## Step by step
 
@@ -102,3 +131,18 @@ set of a key also sets each of its ancestors, by the same rule. `SetAsync("order
 wakes one waiting member of each group on `orders.42` and one of each group on `orders`,
 and `Groups` counts each group on each of these keys once. A set of `orders` reaches no
 member on `orders.42`. A busy member that leaves hands its signal on only on its own key.
+
+## Two rules of use
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../images/rules-of-use-dark.svg">
+  <img alt="Set after the commit, and read the facts from storage. One: a publisher writes order 17 to storage and commits. Two: only then it sets the key. Three: the host gives a member a signal, which carries no data. Four: the member reads the facts from storage and claims order 17 there." src="../images/rules-of-use-light.svg">
+</picture>
+
+- **Set after the commit.** A publisher sets the key after the transaction that stored the
+  change has committed, never inside it. A set inside it can wake a member that reads
+  before the commit, finds nothing and waits again; the change then waits for the next set
+  or for the member's deadline.
+- **Read the facts from storage.** A signal says "look now" and nothing else: not what
+  changed and not how many changes came. Whatever `WaitAsync` returns, the member does one
+  full pass and claims the work in its own storage.

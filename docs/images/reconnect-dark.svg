@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 340" width="840" height="340" role="img" aria-labelledby="reconnect-title reconnect-desc">
+  <title id="reconnect-title">The host restarts: Unavailable, then Joined</title>
+  <desc id="reconnect-desc">A host, one client, a publisher on that client and a member waiting on the key orders. The host restarts and loses its memory; the client is Disconnected and retries. Meanwhile order 17 is stored and the publisher's SetAsync answers Unavailable at once: nothing is sent or queued. The host listens again, empty, and the client connects. Once the host has opened the member again, its wait returns Joined, and the member's full pass finds order 17.</desc>
+  <style>
+    .bg { fill: #0d1117; stroke: #3d444d; stroke-width: 1.5; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; font-size: 15px; fill: #f0f6fc; }
+    .h { font-size: 18px; font-weight: 600; }
+    .b { font-weight: 600; }
+    .m { font-size: 14px; fill: #9198a1; }
+    .k { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; }
+    .c { text-anchor: middle; }
+    .e { text-anchor: end; }
+    .box { fill: #151b23; stroke: #9198a1; stroke-width: 1.5; }
+    .wait { fill: #0d1117; stroke: #9198a1; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .down { fill: #25171c; stroke: #f85149; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .downt { fill: #ff9492; }
+    .busy { fill: #12301c; stroke: #3fb950; stroke-width: 1.5; }
+    .bt { fill: #7ee787; }
+    .guide { stroke: #3d444d; stroke-width: 1.5; stroke-dasharray: 3 4; }
+    .setf { fill: #4493f8; }
+    .sett { fill: #4493f8; font-weight: 600; }
+  </style>
+  <rect class="bg" x="0.75" y="0.75" width="838.5" height="338.5" rx="12"/>
+  <text class="h" x="24" y="40">The host restarts: Unavailable, then Joined</text>
+  <text class="m e" x="816" y="40">key <tspan class="k">orders</tspan></text>
+
+  <line class="guide" x1="298" y1="60" x2="298" y2="256"/>
+  <line class="guide" x1="518" y1="60" x2="518" y2="256"/>
+
+  <text class="b" x="24" y="93">host</text>
+  <rect class="box" x="120" y="72" width="174" height="32" rx="6"/>
+  <text class="m c" x="207" y="93">listens</text>
+  <rect class="down" x="302" y="72" width="174" height="32" rx="6"/>
+  <text class="downt c" x="389" y="93">restarts, memory lost</text>
+  <rect class="box" x="480" y="72" width="336" height="32" rx="6"/>
+  <text class="m c" x="648" y="93">listens again, empty</text>
+
+  <text class="b" x="24" y="141">client</text>
+  <rect class="box" x="120" y="120" width="174" height="32" rx="6"/>
+  <text class="c" x="207" y="141">Connected</text>
+  <rect class="wait" x="302" y="120" width="212" height="32" rx="6"/>
+  <text class="m c" x="408" y="141">Disconnected, retrying</text>
+  <rect class="box" x="522" y="120" width="294" height="32" rx="6"/>
+  <text class="c" x="669" y="141">Connected</text>
+
+  <text class="b" x="24" y="189">publisher</text>
+  <text class="m e" x="372" y="189">order 17 stored</text>
+  <circle class="setf" cx="386" cy="184" r="6"/>
+  <text class="sett" x="400" y="189"><tspan class="k">SetAsync</tspan>: Unavailable, at once</text>
+
+  <text class="b" x="24" y="237">member</text>
+  <rect class="wait" x="120" y="216" width="410" height="32" rx="6"/>
+  <text class="m c" x="325" y="237">WaitAsync waits</text>
+  <rect class="busy" x="538" y="216" width="222" height="32" rx="6"/>
+  <text class="b bt c" x="649" y="237">Joined: one full pass</text>
+  <rect class="wait" x="768" y="216" width="48" height="32" rx="6"/>
+  <text class="m c" x="649" y="270">finds order 17</text>
+
+  <text class="m" x="24" y="302">While the client has no connection, a set answers Unavailable at once: nothing is sent or queued.</text>
+  <text class="m" x="24" y="324">Once the host has opened the member again, its wait returns Joined, and the full pass finds order 17.</text>
+</svg>

@@ -24,9 +24,10 @@ This repository is public. Nothing specific to a private product goes into it.
 
 | Path | Contents |
 | --- | --- |
-| `src` | The solution, every project and the build settings. Run `dotnet` from here |
+| `src` | The solution, every project, the build settings and `PackageReadme.md`, the README of the packages on nuget.org. Run `dotnet` from here |
 | `docs/concept.md` | Where the library comes from, its semantics, protocol principles, decisions and quality bar |
 | `docs/explanations` | Explanations of the architecture and of how the library works, each as Markdown and as HTML |
+| `docs/images` | Pictures that `README.md` and the explanations show |
 | `docs/work` | Working documents: the epics in progress, the development process, branches and releases, exceptions to the rules, open questions |
 
 The projects:
@@ -249,7 +250,8 @@ Writing code:
   it. The implementer removes the skip and makes them pass; it does not change what they
   assert. A test that looks wrong is reported, not edited.
 - The samples project shows intended use and runs to the end with `dotnet run`.
-- Code shown in `README.md` must compile against the current contract.
+- Code shown in `README.md` and in `src/PackageReadme.md` must compile against the current
+  contract.
 
 From `src`:
 
@@ -278,9 +280,9 @@ dotnet format --verify-no-changes
   concept for semantics and decisions, `docs/protocol.md` for the wire format,
   `README.md` for status and use; and the explanations that describe it, both forms.
 - When a larger block of work is finished — a sprint, an epic, a change of the public
-  contract — compare `README.md`, the concept, `docs/protocol.md` and the explanations
-  with what now exists. Correct every statement of status, every name, limit and
-  described behavior that no longer holds, in the same change.
+  contract — compare `README.md`, `src/PackageReadme.md`, the concept, `docs/protocol.md`
+  and the explanations with what now exists. Correct every statement of status, every
+  name, limit and described behavior that no longer holds, in the same change.
 - That check never changes a guarantee. When the code and an accepted decision disagree,
   it is a finding to report, not a sentence to edit.
 - Requirements that come from a particular consumer are written in general terms.

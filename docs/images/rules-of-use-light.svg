@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 340" width="840" height="340" role="img" aria-labelledby="rules-title rules-desc">
+  <title id="rules-title">Set after the commit, and read the facts from storage</title>
+  <desc id="rules-desc">One: a publisher writes order 17 to storage and commits. Two: only then it sets the key, with SetAsync. Three: the host gives a member a signal, which carries no data: it only says look now. Four: the member reads the facts from storage and claims order 17 there. A set inside the transaction could wake a member that looks before the commit, finds nothing and waits again; the order would then wait for the next set.</desc>
+  <style>
+    .bg { fill: #ffffff; stroke: #d1d9e0; stroke-width: 1.5; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; font-size: 15px; fill: #1f2328; }
+    .h { font-size: 18px; font-weight: 600; }
+    .b { font-weight: 600; }
+    .s { font-size: 14px; }
+    .m { font-size: 14px; fill: #59636e; }
+    .k { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; }
+    .c { text-anchor: middle; }
+    .e { text-anchor: end; }
+    .frame { fill: #f6f8fa; stroke: #818b98; stroke-width: 1.5; }
+    .box { fill: #ffffff; stroke: #818b98; stroke-width: 1.5; }
+    .host { fill: #ffffff; stroke: #1f2328; stroke-width: 2; }
+    .busy { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.5; }
+    .bt { fill: #116329; }
+    .data { stroke: #59636e; stroke-width: 2; fill: none; }
+    .dataf { fill: #59636e; }
+    .setl { stroke: #0969da; stroke-width: 2; fill: none; }
+    .setf { fill: #0969da; }
+    .sigl { stroke: #bf8700; stroke-width: 2; fill: none; }
+    .sigf { fill: #bf8700; }
+    .badge { fill: #1f2328; }
+    .bn { fill: #ffffff; font-size: 12px; font-weight: 700; text-anchor: middle; }
+    .dot { opacity: 0; animation: 7s linear infinite; }
+    .d1 { animation-name: d1; }
+    .d2 { animation-name: d2; }
+    .d3 { animation-name: d3; }
+    .d4 { animation-name: d4; }
+    @keyframes d1 { 0% { opacity: 0; transform: translate(124px, 150px); } 2% { opacity: 1; transform: translate(124px, 150px); } 12% { transform: translate(124px, 234px); } 22% { opacity: 1; transform: translate(306px, 234px); } 25%, 100% { opacity: 0; transform: translate(306px, 234px); } }
+    @keyframes d2 { 0%, 26% { opacity: 0; transform: translate(226px, 106px); } 28% { opacity: 1; transform: translate(226px, 106px); } 36% { opacity: 1; transform: translate(316px, 106px); } 39%, 100% { opacity: 0; transform: translate(316px, 106px); } }
+    @keyframes d3 { 0%, 40% { opacity: 0; transform: translate(522px, 106px); } 42% { opacity: 1; transform: translate(522px, 106px); } 50% { opacity: 1; transform: translate(612px, 106px); } 53%, 100% { opacity: 0; transform: translate(612px, 106px); } }
+    @keyframes d4 { 0%, 55% { opacity: 0; transform: translate(532px, 234px); } 57% { opacity: 1; transform: translate(532px, 234px); } 69% { transform: translate(716px, 234px); } 78% { opacity: 1; transform: translate(716px, 152px); } 81%, 100% { opacity: 0; transform: translate(716px, 152px); } }
+    @media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
+  </style>
+  <defs>
+    <marker id="rules-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path class="dataf" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="rules-set" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path class="setf" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="rules-sig" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path class="sigf" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <rect class="bg" x="0.75" y="0.75" width="838.5" height="338.5" rx="12"/>
+  <text class="h" x="24" y="40">Set after the commit, and read the facts from storage</text>
+
+  <rect class="box" x="24" y="64" width="200" height="84" rx="8"/>
+  <text class="b c" x="124" y="90">publisher</text>
+  <text class="k c" x="124" y="114">INSERT order 17</text>
+  <text class="k c" x="124" y="134">COMMIT</text>
+
+  <rect class="host" x="320" y="64" width="200" height="84" rx="8"/>
+  <text class="b c" x="420" y="100">host</text>
+  <text class="m c" x="420" y="122">signals in memory</text>
+
+  <rect class="busy" x="616" y="64" width="200" height="84" rx="8"/>
+  <text class="b bt c" x="716" y="100">member</text>
+  <text class="s bt c" x="716" y="122">wakes: look now</text>
+
+  <path class="frame" d="M310 206 V262 A110 12 0 0 0 530 262 V206"/>
+  <ellipse class="frame" cx="420" cy="206" rx="110" ry="12"/>
+  <text class="b c" x="420" y="242">storage</text>
+  <text class="m c" x="420" y="262">order 17</text>
+
+  <path class="data" d="M124 148 V234 H308" marker-end="url(#rules-data)"/>
+  <circle class="badge" cx="142" cy="258" r="9"/>
+  <text class="bn" x="142" y="262">1</text>
+  <text class="s" x="158" y="263">write and commit</text>
+
+  <line class="setl" x1="224" y1="106" x2="318" y2="106" marker-end="url(#rules-set)"/>
+  <circle class="badge" cx="250" cy="88" r="9"/>
+  <text class="bn" x="250" y="92">2</text>
+  <text class="s" x="264" y="93">set</text>
+  <text class="m c" x="272" y="128">after it</text>
+
+  <line class="sigl" x1="520" y1="106" x2="614" y2="106" marker-end="url(#rules-sig)"/>
+  <circle class="badge" cx="540" cy="88" r="9"/>
+  <text class="bn" x="540" y="92">3</text>
+  <text class="s" x="554" y="93">signal</text>
+  <text class="m c" x="568" y="128">no data</text>
+
+  <path class="data" d="M532 234 H716 V150" marker-end="url(#rules-data)"/>
+  <circle class="badge" cx="560" cy="258" r="9"/>
+  <text class="bn" x="560" y="262">4</text>
+  <text class="s" x="576" y="263">reads the facts, claims order 17</text>
+
+  <text class="m" x="24" y="302">A set inside the transaction could wake a member that looks before the commit, finds nothing</text>
+  <text class="m" x="24" y="324">and waits again; the order would then wait for the next set. So the set comes after the commit.</text>
+
+  <circle class="dot dataf d1" r="6"/>
+  <circle class="dot setf d2" r="6"/>
+  <circle class="dot sigf d3" r="6"/>
+  <circle class="dot dataf d4" r="6"/>
+</svg>

@@ -41,7 +41,7 @@ A small .NET library with one primitive: **remote signals with consumer groups**
   process that owns the background work) and listens on a TCP port.
 - **Clients** in other processes connect over one persistent TCP connection that speaks a
   line-based text protocol. Code inside the host process uses the same client interface
-  without a socket.
+  without a socket. A set from any of these processes reaches the members in all of them.
 - Signals carry **no data**. The key names what changed; the receiver reads the facts from
   its own storage.
 
@@ -62,8 +62,10 @@ It is not a message broker, a queue, a lock or a pub/sub bus with payloads.
 Groups give both delivery styles with one rule:
 
 - **Competing:** all worker lanes join group `workers` → one set wakes exactly one lane.
-- **Broadcast:** every process joins with its own group name → one set wakes one lane in
-  every process (for example to drop a local cache).
+- **Broadcast:** every process, or every waiter, joins with a group of its own → one set
+  wakes one member of each such group: one lane in every process (for example to drop a
+  local cache), or every waiting request (for example long polls held on several web
+  nodes, each poll in a group of its own).
 
 ### Rules
 

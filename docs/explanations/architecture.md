@@ -52,6 +52,29 @@ it uses.
   with `OK`, `ERR` and `PONG`, and hands a signal to a member with `SIG`.
   [docs/protocol.md](../protocol.md) fixes the grammar.
 
+## Signals go both ways
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../images/processes-dark.svg">
+  <img alt="Any process sets, any process waits. One worker process runs the host, SignalHost, which keeps every signal in its memory; two web nodes each have a SignalClient with one TCP connection to it. One: web node 1 stores a job and sets jobs; its client sends SET 2 jobs, and the host wakes a lane of the worker in the group workers. Two: the worker stores a reply and sets inbox.7 in its own process, with no socket; the host sends SIG 1 on each connection, and the poll on every web node wakes, each poll in a group of its own." src="../images/processes-light.svg">
+</picture>
+
+Every set goes to the host, and the host hands each signal to its member wherever the
+member waits: in its own process directly, in a client process over that client's
+connection. So a set from any process reaches the members of every process, the setting
+process included. A typical deployment:
+
+- **The worker process runs the host.** It is the one process that owns the background
+  work. Its lanes subscribe on the host directly, and its sets reach the host without a
+  socket.
+- **Every web node is a client.** Web nodes scale out; each has one `SignalClient` with
+  one connection, whatever the number of its subscriptions.
+- **From a web node to the worker.** A web node stores a job and sets `jobs`. Its client
+  sends `SET`, and the host wakes one waiting lane of the worker's group `workers`.
+- **From the worker to the web nodes.** The worker stores a reply and sets `inbox.7`. The
+  host sends `SIG` over the connection of every web node with a poll waiting on that key,
+  and every poll wakes, because each subscribed in a group of its own.
+
 ## The two packages
 
 The split is decision D10 of the [concept](../concept.md#8-decisions).

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 416" width="840" height="416" role="img" aria-labelledby="processes-title processes-desc">
+  <title id="processes-title">Any process sets, any process waits</title>
+  <desc id="processes-desc">One worker process runs the host, SignalHost, which keeps every signal in its memory; two web nodes each have a SignalClient with one TCP connection to it. One: web node 1 stores a job and sets jobs; its client sends SET 2 jobs, and the host wakes a lane of the worker in the group workers. Two: the worker stores a reply and sets inbox.7 in its own process, with no socket; the host sends SIG 1 on each connection, and the poll on every web node wakes, each poll in a group of its own.</desc>
+  <style>
+    .bg { fill: #0d1117; stroke: #3d444d; stroke-width: 1.5; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; font-size: 15px; fill: #f0f6fc; }
+    .h { font-size: 18px; font-weight: 600; }
+    .b { font-weight: 600; }
+    .s { font-size: 14px; }
+    .m { font-size: 14px; fill: #9198a1; }
+    .k { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; }
+    .c { text-anchor: middle; }
+    .e { text-anchor: end; }
+    .frame { fill: #151b23; stroke: #3d444d; stroke-width: 1.5; }
+    .box { fill: #0d1117; stroke: #9198a1; stroke-width: 1.5; }
+    .host { fill: #0d1117; stroke: #f0f6fc; stroke-width: 2; }
+    .busy { fill: #12301c; stroke: #3fb950; stroke-width: 1.5; }
+    .bt { fill: #7ee787; }
+    .conn { stroke: #3d444d; stroke-width: 5; stroke-linecap: round; }
+    .setl { stroke: #4493f8; stroke-width: 2; fill: none; }
+    .setf { fill: #4493f8; }
+    .sett { fill: #4493f8; }
+    .sigl { stroke: #d29922; stroke-width: 2; fill: none; }
+    .sigf { fill: #d29922; }
+    .sigt { fill: #e3b341; }
+    .badge { fill: #f0f6fc; }
+    .bn { fill: #0d1117; font-size: 12px; font-weight: 700; text-anchor: middle; }
+    .dot { opacity: 0; animation: 8s linear infinite; }
+    .d1 { animation-name: d1; }
+    .d2 { animation-name: d2; }
+    .d3 { animation-name: d3; }
+    .d4 { animation-name: d4; }
+    .d5 { animation-name: d5; }
+    @keyframes d1 { 0% { opacity: 0; transform: translate(560px, 120px); } 2% { opacity: 1; transform: translate(560px, 120px); } 6% { transform: translate(489px, 136px); } 20% { transform: translate(373px, 149px); } 24% { opacity: 1; transform: translate(318px, 158px); } 27%, 100% { opacity: 0; transform: translate(318px, 158px); } }
+    @keyframes d2 { 0%, 27% { opacity: 0; transform: translate(250px, 152px); } 29% { opacity: 1; transform: translate(250px, 152px); } 36% { opacity: 1; transform: translate(170px, 152px); } 40%, 100% { opacity: 0; transform: translate(170px, 152px); } }
+    @keyframes d3 { 0%, 48% { opacity: 0; transform: translate(170px, 264px); } 50% { opacity: 1; transform: translate(170px, 264px); } 57% { opacity: 1; transform: translate(256px, 264px); } 60%, 100% { opacity: 0; transform: translate(256px, 264px); } }
+    @keyframes d4 { 0%, 60% { opacity: 0; transform: translate(340px, 168px); } 62% { opacity: 1; transform: translate(375px, 168px); } 76% { transform: translate(491px, 156px); } 81% { opacity: 1; transform: translate(560px, 170px); } 85%, 100% { opacity: 0; transform: translate(560px, 170px); } }
+    @keyframes d5 { 0%, 60% { opacity: 0; transform: translate(340px, 250px); } 62% { opacity: 1; transform: translate(376px, 250px); } 76% { transform: translate(493px, 277px); } 81% { opacity: 1; transform: translate(560px, 290px); } 85%, 100% { opacity: 0; transform: translate(560px, 290px); } }
+    @media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
+  </style>
+  <defs>
+    <marker id="processes-set" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path class="setf" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="processes-sig" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path class="sigf" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <rect class="bg" x="0.75" y="0.75" width="838.5" height="414.5" rx="12"/>
+  <text class="h" x="24" y="40">Any process sets, any process waits</text>
+  <text class="m e" x="816" y="40">one host, any number of clients</text>
+
+  <rect class="frame" x="24" y="60" width="352" height="276" rx="10"/>
+  <text class="b" x="40" y="86">Worker process</text>
+  <text class="m e" x="360" y="86">runs the host</text>
+  <rect class="busy" x="40" y="124" width="168" height="56" rx="8"/>
+  <text class="b bt c" x="124" y="148">lane</text>
+  <text class="s bt c" x="124" y="168">group <tspan class="k">workers</tspan></text>
+  <rect class="host" x="236" y="112" width="124" height="184" rx="8"/>
+  <text class="b c" x="298" y="192">SignalHost</text>
+  <text class="m c" x="298" y="214">every signal,</text>
+  <text class="m c" x="298" y="232">in memory</text>
+  <rect class="box" x="40" y="236" width="168" height="56" rx="8"/>
+  <text class="b c" x="124" y="260">publisher</text>
+  <text class="k c" x="124" y="280">SetAsync("inbox.7")</text>
+  <line class="sigl" x1="236" y1="152" x2="209" y2="152" marker-end="url(#processes-sig)"/>
+  <line class="setl" x1="208" y1="264" x2="235" y2="264" marker-end="url(#processes-set)"/>
+  <circle class="badge" cx="222" cy="134" r="9"/>
+  <text class="bn" x="222" y="138">1</text>
+  <circle class="badge" cx="222" cy="282" r="9"/>
+  <text class="bn" x="222" y="286">2</text>
+  <text class="m" x="40" y="322">Here the host itself is ISignals: no socket.</text>
+
+  <rect class="frame" x="504" y="60" width="312" height="140" rx="10"/>
+  <text class="b" x="520" y="86">Web node 1</text>
+  <text class="m e" x="800" y="86">SignalClient</text>
+  <rect class="box" x="520" y="100" width="280" height="40" rx="8"/>
+  <text class="k" x="536" y="125">SetAsync("jobs")</text>
+  <text class="m e" x="788" y="125">publisher</text>
+  <rect class="busy" x="520" y="150" width="280" height="40" rx="8"/>
+  <text class="b bt" x="536" y="175">poll</text>
+  <text class="s bt e" x="788" y="175">group of its own</text>
+
+  <rect class="frame" x="504" y="220" width="312" height="116" rx="10"/>
+  <text class="b" x="520" y="246">Web node 2</text>
+  <text class="m e" x="800" y="246">SignalClient</text>
+  <rect class="busy" x="520" y="270" width="280" height="40" rx="8"/>
+  <text class="b bt" x="536" y="295">poll</text>
+  <text class="s bt e" x="788" y="295">group of its own</text>
+
+  <line class="conn" x1="360" y1="160" x2="504" y2="145"/>
+  <line class="conn" x1="360" y1="256" x2="504" y2="290"/>
+  <text class="m c" x="436" y="221">TCP connections</text>
+  <line class="setl" x1="489" y1="136.5" x2="373" y2="148.6" marker-end="url(#processes-set)"/>
+  <text class="k sett c" x="436" y="128">SET 2 jobs</text>
+  <line class="sigl" x1="375" y1="168.5" x2="491" y2="156.4" marker-end="url(#processes-sig)"/>
+  <text class="k sigt c" x="436" y="186">SIG 1</text>
+  <line class="sigl" x1="376" y1="249.5" x2="493" y2="277.1" marker-end="url(#processes-sig)"/>
+  <text class="k sigt c" x="420" y="248">SIG 1</text>
+
+  <circle class="badge" cx="34" cy="365" r="9"/>
+  <text class="bn" x="34" y="369">1</text>
+  <text class="s" x="52" y="370">A web node stores a job and sets <tspan class="k">jobs</tspan>: the set goes to the host, and a lane of the worker wakes.</text>
+  <circle class="badge" cx="34" cy="393" r="9"/>
+  <text class="bn" x="34" y="397">2</text>
+  <text class="s" x="52" y="398">The worker stores a reply and sets <tspan class="k">inbox.7</tspan>: a signal goes to each web node, and every poll wakes.</text>
+
+  <circle class="dot setf d1" r="6"/>
+  <circle class="dot sigf d2" r="6"/>
+  <circle class="dot setf d3" r="6"/>
+  <circle class="dot sigf d4" r="6"/>
+  <circle class="dot sigf d5" r="6"/>
+</svg>
