@@ -28,7 +28,7 @@ or taken, not as a message:
 - one set wakes exactly one waiting member of a group on a key, and every group gets its
   own: a pool of workers shares one group, and a waiter in a group of its own wakes on
   every set;
-- a set from any process wakes the waiting members in every process, the host's and its
+- a set from any process reaches the members in every process, the host's and its
   clients';
 - a set that arrives while a member is working is waiting for it when it comes back;
 - a member that dies mid-work hands the signal on;
@@ -76,7 +76,7 @@ one client holds at a time; the wait of a subscription beyond it reports
 
 ### Any process sets, any process waits
 
-![Any process sets, any process waits. One worker process runs the host, SignalHost, which keeps every signal in its memory; two web nodes each have a SignalClient with one TCP connection to it. One: web node 1 stores a job and sets jobs; its client sends SET 1 jobs, and the host wakes a lane of the worker in the group workers. Two: the worker stores a reply and sets inbox.7 in its own process, with no socket; the host sends SIG 1 on each connection, and the poll on every web node wakes, each poll in a group of its own.](https://raw.githubusercontent.com/andrton/Moltaro.Signals/main/docs/images/processes.svg)
+![Any process sets, any process waits. One worker process runs the host, SignalHost, which keeps every signal in its memory; two web nodes each have a SignalClient with one TCP connection to it. One: web node 1 stores a job and sets jobs; its client sends SET 2 jobs, and the host wakes a lane of the worker in the group workers. Two: the worker stores a reply and sets inbox.7 in its own process, with no socket; the host sends SIG 1 on each connection, and the poll on every web node wakes, each poll in a group of its own.](https://raw.githubusercontent.com/andrton/Moltaro.Signals/main/docs/images/processes.svg)
 
 The usual layout: the host runs in the one process that owns the background work, the
 worker, and every web node that scales out is a client of it. Signals go both ways. A web
@@ -93,7 +93,7 @@ A signal is pending or taken; it never piles up. A member is busy from the signa
 receives until its next wait. A set during its pass leaves a signal pending, more sets
 change nothing, and the next wait returns at once: one more pass covers them all.
 
-![A busy member that is lost hands its signal on. A in worker 1 and B in worker 2 are members of the group workers on the key jobs. A set wakes A, and worker 1 dies during A's pass. The host ends its connection at once when it closes, or after 3 seconds of silence; A was busy, so the host hands its signal on to B, which waits, and B does the pass.](https://raw.githubusercontent.com/andrton/Moltaro.Signals/main/docs/images/hand-on.svg)
+![A busy member that is lost hands its signal on. A in client process 1 and B in client process 2 are members of the group workers on the key jobs. A set wakes A, and process 1 dies during A's pass. The host ends its connection at once when it closes, or after 3 seconds of silence; A was busy, so the host hands its signal on to B, which waits, and B does the pass.](https://raw.githubusercontent.com/andrton/Moltaro.Signals/main/docs/images/hand-on.svg)
 
 A busy member that disposes its subscription, or whose connection is lost, hands its signal
 on to its group on its key: a waiting member receives it, otherwise it becomes pending. The

@@ -43,7 +43,7 @@ the set.
 
 ## At a glance
 
-![A busy member that is lost hands its signal on. A in worker 1 and B in worker 2 are members of the group workers on the key jobs. A set wakes A, and worker 1 dies during A's pass. The host ends its connection at once when it closes, or after 3 seconds of silence; A was busy, so the host hands its signal on to B, which waits, and B does the pass.](../images/hand-on.svg)
+![A busy member that is lost hands its signal on. A in client process 1 and B in client process 2 are members of the group workers on the key jobs. A set wakes A, and process 1 dies during A's pass. The host ends its connection at once when it closes, or after 3 seconds of silence; A was busy, so the host hands its signal on to B, which waits, and B does the pass.](../images/hand-on.svg)
 
 A busy member that is lost hands its signal on. The host ends a connection at once when it
 is closed and after `DeadPeerTimeout` when it is silent; a busy member of that connection

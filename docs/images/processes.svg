@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 416" width="840" height="416" role="img" aria-labelledby="processes-title processes-desc">
   <title id="processes-title">Any process sets, any process waits</title>
-  <desc id="processes-desc">One worker process runs the host, SignalHost, which keeps every signal in its memory; two web nodes each have a SignalClient with one TCP connection to it. One: web node 1 stores a job and sets jobs; its client sends SET 1 jobs, and the host wakes a lane of the worker in the group workers. Two: the worker stores a reply and sets inbox.7 in its own process, with no socket; the host sends SIG 1 on each connection, and the poll on every web node wakes, each poll in a group of its own.</desc>
+  <desc id="processes-desc">One worker process runs the host, SignalHost, which keeps every signal in its memory; two web nodes each have a SignalClient with one TCP connection to it. One: web node 1 stores a job and sets jobs; its client sends SET 2 jobs, and the host wakes a lane of the worker in the group workers. Two: the worker stores a reply and sets inbox.7 in its own process, with no socket; the host sends SIG 1 on each connection, and the poll on every web node wakes, each poll in a group of its own.</desc>
   <style>
     .bg { fill: #ffffff; stroke: #d1d9e0; stroke-width: 1.5; }
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; font-size: 15px; fill: #1f2328; }
@@ -107,7 +107,7 @@
   <line class="conn" x1="360" y1="256" x2="504" y2="290"/>
   <text class="m c" x="436" y="221">TCP connections</text>
   <line class="setl" x1="489" y1="136.5" x2="373" y2="148.6" marker-end="url(#processes-set)"/>
-  <text class="k sett c" x="436" y="128">SET 1 jobs</text>
+  <text class="k sett c" x="436" y="128">SET 2 jobs</text>
   <line class="sigl" x1="375" y1="168.5" x2="491" y2="156.4" marker-end="url(#processes-sig)"/>
   <text class="k sigt c" x="436" y="186">SIG 1</text>
   <line class="sigl" x1="376" y1="249.5" x2="493" y2="277.1" marker-end="url(#processes-sig)"/>
