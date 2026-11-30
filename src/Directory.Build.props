@@ -18,7 +18,7 @@
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/andrton/Moltaro.Signals</PackageProjectUrl>
     <RepositoryUrl>https://github.com/andrton/Moltaro.Signals</RepositoryUrl>
-    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReadmeFile>PackageReadme.md</PackageReadmeFile>
     <!-- The debug symbols travel inside the assembly: one package to publish, no symbol package. -->
     <DebugType>embedded</DebugType>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>

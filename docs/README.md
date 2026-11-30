@@ -26,9 +26,12 @@ Product documentation and active work are kept apart.
   dark file, and its `<img>` names the light file and carries an alt text that tells the
   whole story. The paths are relative, so a picture shows on a branch as on `main`. An
   explanation in HTML embeds both files as data URIs, so that the page opens on its own.
-  Any animation only adds motion: the picture tells the whole story without it. nuget.org
-  renders the package README without HTML and without relative images, so it shows a
-  `<picture>` as the text of its tags.
+  Any animation only adds motion: the picture tells the whole story without it.
+- **The package README is [`src/PackageReadme.md`](../src/PackageReadme.md), not
+  `README.md`.** nuget.org gets no pictures, only the link: it renders a package README
+  without HTML and drops relative images, so the file has neither. It says in a few
+  sentences what the library is, how to install it and the smallest use, and links to the
+  full documentation on GitHub; its links are absolute and point to `main`.
 
 ## Working documents
 
