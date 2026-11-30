@@ -54,7 +54,10 @@ it uses.
 
 ## Signals go both ways
 
-![Any process sets, any process waits. One worker process runs the host, SignalHost, which keeps every signal in its memory; two web nodes each have a SignalClient with one TCP connection to it. One: web node 1 stores a job and sets jobs; its client sends SET 2 jobs, and the host wakes a lane of the worker in the group workers. Two: the worker stores a reply and sets inbox.7 in its own process, with no socket; the host sends SIG 1 on each connection, and the poll on every web node wakes, each poll in a group of its own.](../images/processes.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../images/processes-dark.svg">
+  <img alt="Any process sets, any process waits. One worker process runs the host, SignalHost, which keeps every signal in its memory; two web nodes each have a SignalClient with one TCP connection to it. One: web node 1 stores a job and sets jobs; its client sends SET 2 jobs, and the host wakes a lane of the worker in the group workers. Two: the worker stores a reply and sets inbox.7 in its own process, with no socket; the host sends SIG 1 on each connection, and the poll on every web node wakes, each poll in a group of its own." src="../images/processes-light.svg">
+</picture>
 
 Every set goes to the host, and the host hands each signal to its member wherever the
 member waits: in its own process directly, in a client process over that client's

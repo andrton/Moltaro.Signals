@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 316" width="840" height="316" role="img" aria-labelledby="hand-on-title hand-on-desc">
+  <title id="hand-on-title">A busy member that is lost hands its signal on</title>
+  <desc id="hand-on-desc">Two members of the group workers on the key jobs: A in client process 1 and B in client process 2. Both wait; a set wakes A, which is busy with one pass. Process 1 dies during the pass. The host ends its connection at once when it closes, or after 3 seconds of silence. A was busy, so the host hands its signal on to its group: B waits, so B receives it and does the pass. With no member waiting, the signal would be pending.</desc>
+  <style>
+    .bg { fill: #0d1117; stroke: #3d444d; stroke-width: 1.5; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; font-size: 15px; fill: #f0f6fc; }
+    .h { font-size: 18px; font-weight: 600; }
+    .b { font-weight: 600; }
+    .m { font-size: 14px; fill: #9198a1; }
+    .k { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; }
+    .c { text-anchor: middle; }
+    .e { text-anchor: end; }
+    .wait { fill: #0d1117; stroke: #9198a1; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .busy { fill: #12301c; stroke: #3fb950; stroke-width: 1.5; }
+    .bt { fill: #7ee787; }
+    .setl { stroke: #4493f8; stroke-width: 2; fill: none; }
+    .setf { fill: #4493f8; }
+    .sigl { stroke: #d29922; stroke-width: 2; fill: none; }
+    .sigf { fill: #d29922; }
+    .sigt { fill: #e3b341; font-weight: 600; }
+    .dead { stroke: #f85149; stroke-width: 3; stroke-linecap: round; }
+    .deadt { fill: #f85149; font-weight: 600; }
+    .dot { opacity: 0; animation: 3.6s ease-in-out infinite; }
+    .d1 { animation-name: d1; }
+    @keyframes d1 { 0%, 15% { opacity: 0; transform: translate(440px, 138px); } 22% { opacity: 1; transform: translate(440px, 138px); } 65% { opacity: 1; transform: translate(568px, 192px); } 80%, 100% { opacity: 0; transform: translate(568px, 192px); } }
+    @media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
+  </style>
+  <defs>
+    <marker id="hand-on-set" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path class="setf" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="hand-on-sig" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path class="sigf" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <rect class="bg" x="0.75" y="0.75" width="838.5" height="314.5" rx="12"/>
+  <text class="h" x="24" y="40">A busy member that is lost hands its signal on</text>
+  <text class="m e" x="816" y="40">key <tspan class="k">jobs</tspan>, group <tspan class="k">workers</tspan></text>
+
+  <text class="b" x="24" y="122">A</text>
+  <text class="m" x="24" y="142">process 1</text>
+  <text class="b" x="24" y="212">B</text>
+  <text class="m" x="24" y="232">process 2</text>
+
+  <text class="m c" x="210" y="70">a set</text>
+  <circle class="setf" cx="210" cy="82" r="5"/>
+  <line class="setl" x1="210" y1="87" x2="210" y2="101" marker-end="url(#hand-on-set)"/>
+
+  <rect class="wait" x="110" y="104" width="96" height="44" rx="8"/>
+  <text class="m c" x="158" y="131">waits</text>
+  <rect class="busy" x="214" y="104" width="210" height="44" rx="8"/>
+  <text class="b bt c" x="319" y="131">busy: one pass</text>
+  <path class="dead" d="M432 118 L448 134 M448 118 L432 134"/>
+  <text class="deadt" x="460" y="131">process 1 dies</text>
+
+  <rect class="wait" x="110" y="194" width="438" height="44" rx="8"/>
+  <text class="m c" x="329" y="221">waits</text>
+  <rect class="busy" x="556" y="194" width="208" height="44" rx="8"/>
+  <text class="b bt c" x="660" y="221">B does the pass</text>
+  <rect class="wait" x="772" y="194" width="44" height="44" rx="8"/>
+
+  <line class="sigl" x1="440" y1="140" x2="566" y2="191" marker-end="url(#hand-on-sig)"/>
+  <text class="sigt e" x="484" y="178">signal handed on</text>
+
+  <text class="m" x="24" y="276">The host ends process 1's connection at once when it closes, or after 3 s of silence.</text>
+  <text class="m" x="24" y="298">A was busy, so its signal goes to a waiting member of its group; with none waiting, it stays pending.</text>
+
+  <circle class="dot sigf d1" r="6"/>
+</svg>

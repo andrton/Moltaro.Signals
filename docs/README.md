@@ -20,13 +20,15 @@ Product documentation and active work are kept apart.
   a consumer needs, not how that consumer is built.
 - **A decision is not an implementation.** A document states plainly what exists and what
   is only planned.
-- **A picture renders on GitHub and on nuget.org.** It is one SVG in `images/` that draws
-  its own background and switches to dark colors by `prefers-color-scheme`, so it needs no
-  `<picture>` element: nuget.org shows the package README without HTML, and only images
-  from trusted hosts. `README.md` therefore shows it as a Markdown image with its
-  `raw.githubusercontent.com` address; an explanation in Markdown links it relatively, and
-  one in HTML embeds the same file as a data URI, so that the page opens on its own. Any
-  animation only adds motion: the picture tells the whole story without it.
+- **A picture has a light and a dark file.** `images/<name>-light.svg` and
+  `images/<name>-dark.svg` draw the same picture, each on its own background. A document
+  shows them with `<picture>`: its `<source media="(prefers-color-scheme: dark)">` names the
+  dark file, and its `<img>` names the light file and carries an alt text that tells the
+  whole story. The paths are relative, so a picture shows on a branch as on `main`. An
+  explanation in HTML embeds both files as data URIs, so that the page opens on its own.
+  Any animation only adds motion: the picture tells the whole story without it. nuget.org
+  renders the package README without HTML and without relative images, so it shows a
+  `<picture>` as the text of its tags.
 
 ## Working documents
 

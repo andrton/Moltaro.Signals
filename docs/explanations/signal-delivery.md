@@ -20,7 +20,10 @@ a client in a .NET generic host.
 A signal carries no data. The member that takes it reads the facts from its own storage,
 so one pass is enough, however many sets came.
 
-![A set while the member is busy waits for it. One member of the group workers on the key jobs waits; a set wakes it, and it is busy with one pass. Twenty sets come during the pass: the first leaves one signal pending, the other nineteen find it pending and do nothing. The next wait takes the pending signal and returns at once; one more pass reads all twenty changes from storage.](../images/coalescing.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../images/coalescing-dark.svg">
+  <img alt="A set while the member is busy waits for it. One member of the group workers on the key jobs waits; a set wakes it, and it is busy with one pass. Twenty sets come during the pass: the first leaves one signal pending, the other nineteen find it pending and do nothing. The next wait takes the pending signal and returns at once; one more pass reads all twenty changes from storage." src="../images/coalescing-light.svg">
+</picture>
 
 ## The parts
 
@@ -43,7 +46,10 @@ Whatever the result, the member does one full pass. After `Joined` or `Signaled`
 
 ## One member of a group, or every waiter
 
-![One member of a group, or every waiter. Left, a pool of workers: three lanes subscribe to the key jobs in the group workers; one set of jobs wakes one lane, and the other two keep waiting. Right, long polls: three polls subscribe to the key inbox.7, each in a group of its own; every group gets its own signal, so one set of inbox.7 wakes all three polls.](../images/groups.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../images/groups-dark.svg">
+  <img alt="One member of a group, or every waiter. Left, a pool of workers: three lanes subscribe to the key jobs in the group workers; one set of jobs wakes one lane, and the other two keep waiting. Right, long polls: three polls subscribe to the key inbox.7, each in a group of its own; every group gets its own signal, so one set of inbox.7 wakes all three polls." src="../images/groups-light.svg">
+</picture>
 
 The group name alone decides which members compete. It does not matter in which process a
 member waits: the host keeps every group, and a set reaches the members of all processes.
@@ -128,7 +134,10 @@ member on `orders.42`. A busy member that leaves hands its signal on only on its
 
 ## Two rules of use
 
-![Set after the commit, and read the facts from storage. One: a publisher writes order 17 to storage and commits. Two: only then it sets the key. Three: the host gives a member a signal, which carries no data. Four: the member reads the facts from storage and claims order 17 there.](../images/rules-of-use.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../images/rules-of-use-dark.svg">
+  <img alt="Set after the commit, and read the facts from storage. One: a publisher writes order 17 to storage and commits. Two: only then it sets the key. Three: the host gives a member a signal, which carries no data. Four: the member reads the facts from storage and claims order 17 there." src="../images/rules-of-use-light.svg">
+</picture>
 
 - **Set after the commit.** A publisher sets the key after the transaction that stored the
   change has committed, never inside it. A set inside it can wake a member that reads

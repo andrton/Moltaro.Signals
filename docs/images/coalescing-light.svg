@@ -19,20 +19,6 @@
     .sigl { stroke: #bf8700; stroke-width: 3; fill: none; }
     .sigf { fill: #bf8700; }
     .sigt { fill: #9a6700; font-weight: 600; }
-    @media (prefers-color-scheme: dark) {
-      .bg { fill: #0d1117; stroke: #3d444d; }
-      text { fill: #f0f6fc; }
-      .m { fill: #9198a1; }
-      .wait { fill: #0d1117; stroke: #9198a1; }
-      .busy { fill: #12301c; stroke: #3fb950; }
-      .bt { fill: #7ee787; }
-      .setl { stroke: #4493f8; }
-      .tick { stroke: #4493f8; }
-      .setf { fill: #4493f8; }
-      .sigl { stroke: #d29922; }
-      .sigf { fill: #d29922; }
-      .sigt { fill: #e3b341; }
-    }
   </style>
   <defs>
     <marker id="coalescing-set" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path class="setf" d="M0,0 L10,5 L0,10 z"/></marker>
