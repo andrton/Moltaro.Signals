@@ -25,13 +25,14 @@ dotnet add package Moltaro.Signals.Hosting
 ## Use
 
 The process that owns the background work runs the host and registers it first; every
-other process registers a client of it:
+other process registers a client of it. The address the host listens on, which the
+clients connect to, and the shared token come from the configuration:
 
 ```csharp
 builder.Services.AddSignalHost(options =>
 {
-    options.ListenEndPoint = new IPEndPoint(IPAddress.Loopback, 0);
-    options.Token = "sample-token";
+    options.ListenEndPoint = listenEndPoint;
+    options.Token = token;
 });
 ```
 
@@ -39,7 +40,7 @@ builder.Services.AddSignalHost(options =>
 builder.Services.AddSignalClient(options =>
 {
     options.HostEndPoint = hostEndPoint;
-    options.Token = "sample-token";
+    options.Token = token;
 });
 ```
 
@@ -51,8 +52,10 @@ using ISignalSubscription lane = signals.Subscribe("jobs", "workers");
 
 while (!stoppingToken.IsCancellationRequested)
 {
-    // Joined the first time, then Signaled; either way, one full pass follows.
+    // Joined first and after every reconnect, Signaled otherwise.
     await lane.WaitAsync(until: null, stoppingToken);
+
+    // Whatever the result: one full pass, claiming the work in storage.
 }
 ```
 
